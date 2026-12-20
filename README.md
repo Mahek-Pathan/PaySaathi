@@ -1,8 +1,17 @@
-#PaySaathi 
+# PaySaathi
 
-PaySaathi is a digital payment safety and education companion designed to help senior citizens understand digital payments and recognise common scams.
+A digital payment safety and education companion
+for senior citizens.
 
-#Technology Stack
+## Problem
+Senior citizens may struggle to understand digital
+payment requests and recognise online payment scams.
+
+## Solution
+PaySaathi provides simple payment education,
+scam-awareness practice and emergency guidance.
+
+## Technology Stack
 - React
 - Node.js
 - Express.js
