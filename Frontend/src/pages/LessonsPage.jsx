@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useLanguage } from "../context/LanguageContext.jsx";
-import api from "../services/api.js";\nimport { readProgress } from "../services/learningProgress.js";
+import api from "../services/api.js";
+import { readProgress } from "../services/learningProgress.js";
 export default function LessonsPage() {
   const {language,t}=useLanguage(); const [lessons,setLessons]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[retry,setRetry]=useState(0);
   useEffect(()=>{let active=true;setLoading(true);setError("");api.get("/lessons",{params:{language}}).then(({data})=>{if(active)setLessons(data.data);}).catch(()=>{if(active)setError(t("lessonsError"));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[language,retry,t]);
