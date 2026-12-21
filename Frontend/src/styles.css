@@ -1134,3 +1134,57 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .feature-card, .lesson-card { transition: none; }
 }
+
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.quick-action {
+  display: flex;
+  min-width: 0;
+  min-height: 112px;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #e0e8ef;
+  border-radius: 1.1rem;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(24,48,75,.045);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.quick-action:hover {
+  transform: translateY(-3px);
+  border-color: #b8d9d2;
+  box-shadow: var(--shadow-card);
+}
+.quick-action-primary {
+  border-color: #b9ddd5;
+  background: linear-gradient(120deg,#eff9f6,#f4f8fc);
+}
+.quick-action-icon {
+  display: grid;
+  width: 3.35rem;
+  height: 3.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 1.05rem;
+  background: #e6f5f1;
+  color: #087f73;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.quick-action-copy { display: grid; min-width: 0; gap: .25rem; }
+.quick-action-copy strong { color: #17364a; font-size: 1.08rem; line-height: 1.35; }
+.quick-action-copy small { color: #68798a; font-size: .9rem; line-height: 1.4; }
+.quick-action-arrow { margin-left: auto; color: #087f73; font-size: 1.35rem; font-weight: 800; }
+@media (max-width: 620px) {
+  .quick-actions-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .quick-action { min-height: 94px; padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-action { transition: none; }
+}
