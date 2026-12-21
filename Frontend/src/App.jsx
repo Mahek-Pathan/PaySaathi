@@ -8,32 +8,26 @@ import LessonsPage from "./pages/LessonsPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import PayPage from "./pages/PayPage.jsx";
 import HistoryPage from "./pages/HistoryPage.jsx";
+import SafetyCentrePage from "./pages/SafetyCentrePage.jsx";
+import { useLanguage } from "./context/LanguageContext.jsx";
 import "./styles.css";
 
-const pages = [
-  { path: "practice", title: "Scam Awareness Practice", description: "Get ready to spot common warning signs. Interactive practice is coming soon." },
-  { path: "safety", title: "Safety Centre", description: "If something feels wrong, stop and do not share your OTP, UPI PIN, password, or card details. Contact your bank through its official app or the number printed on your card." },
-];
-
 function NotFoundPage() {
-  return <InformationPage title="Page not found" description="We couldn’t find that page. Head back home to explore PaySaathi." linkTo="/" linkLabel="Go to Home" />;
+  const {t}=useLanguage();
+  return <InformationPage title={t("pageNotFound")} description={t("notFoundText")} linkTo="/" linkLabel={t("goHome")} />;
 }
-
 export default function App() {
-  return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<HomePage />} />
-        <Route path="login" element={<AuthPage mode="login" />} />
-        <Route path="signup" element={<AuthPage mode="signup" />} />
-        <Route path="pay" element={<PayPage />} />
-        <Route path="history" element={<HistoryPage />} />
-        <Route path="before-you-tap" element={<BeforeYouTapPage />} />
-        <Route path="learn" element={<LessonsPage />} />
-        <Route path="learn/:lessonId" element={<LessonDetailPage />} />
-        {pages.map((page) => <Route key={page.path} path={page.path} element={<InformationPage title={page.title} description={page.description} />} />)}
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  );
+  return <Routes><Route element={<AppLayout />}>
+    <Route index element={<HomePage />} />
+    <Route path="login" element={<AuthPage mode="login" />} />
+    <Route path="signup" element={<AuthPage mode="signup" />} />
+    <Route path="pay" element={<PayPage />} />
+    <Route path="history" element={<HistoryPage />} />
+    <Route path="before-you-tap" element={<BeforeYouTapPage />} />
+    <Route path="learn" element={<LessonsPage />} />
+    <Route path="learn/:lessonId" element={<LessonDetailPage />} />
+    <Route path="practice" element={<BeforeYouTapPage practice />} />
+    <Route path="safety" element={<SafetyCentrePage />} />
+    <Route path="*" element={<NotFoundPage />} />
+  </Route></Routes>;
 }
