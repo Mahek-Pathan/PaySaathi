@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const navigation = [
   { to: "/", label: "Home", end: true },
+  { to: "/pay", label: "Pay (Demo)" },
+  { to: "/history", label: "History" },
   { to: "/before-you-tap", label: "Before You Tap" },
   { to: "/learn", label: "Learn Digital Payments" },
   { to: "/practice", label: "Scam Awareness Practice" },
@@ -17,6 +20,8 @@ const languages = [
 
 export default function AppLayout() {
   const [language, setLanguage] = useState("en");
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
@@ -54,6 +59,11 @@ export default function AppLayout() {
                 ))}
               </select>
             </label>
+            {user ? (
+              <button className="account-link" type="button" onClick={async () => { await logout(); navigate("/"); }}>Sign out</button>
+            ) : (
+              <Link className="account-link" to="/login">Sign in</Link>
+            )}
             <Link className="emergency-link" to="/safety">
               <span aria-hidden="true">!</span>
               Emergency help
