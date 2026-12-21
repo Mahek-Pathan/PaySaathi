@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -25,7 +25,7 @@ export default function AppLayout() {
   const { language, setLanguage, t } = useLanguage();
   const [languageError, setLanguageError] = useState("");
   const navigate = useNavigate();
-  const location = useLocation();
+  useEffect(() => { document.title = t("appTitle"); }, [t]);
 
   const changeLanguage = async (nextLanguage) => {
     setLanguage(nextLanguage);
@@ -48,7 +48,7 @@ export default function AppLayout() {
       <a className="skip-link" href="#main-content">{t("skip")}</a>
       <header className="site-header">
         <div className="header-top">
-          <Link className="brand" to="/" aria-label="PaySaathi home">
+          <Link className="brand" to="/" aria-label={t("welcome")}>
             <span className="brand-mark" aria-hidden="true">P</span>
             <span>PaySaathi</span>
           </Link>
@@ -65,7 +65,7 @@ export default function AppLayout() {
             <Link className="emergency-link" to="/safety"><span aria-hidden="true">!</span>{t("emergency")}</Link>
           </div>
         </div>
-        <nav className="primary-nav" aria-label={t("home")}>
+        <nav className="primary-nav" aria-label={t("mainNavigation")}>
           {navigation.map(({ to, key, end }) => (
             <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
               {t(key)}
