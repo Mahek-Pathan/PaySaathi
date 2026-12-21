@@ -26,7 +26,7 @@ const validEmail = (email) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
 router.post("/signup", authLimiter, async (req, res) => {
-  const { fullName, email, password } = req.body ?? {};
+  const { fullName, email, password, preferredLanguage } = req.body ?? {};
   if (typeof fullName !== "string" || fullName.trim().length < 2 || fullName.trim().length > 80) {
     return res.status(400).json({ success: false, message: "Enter your full name (2 to 80 characters)." });
   }
@@ -45,7 +45,8 @@ router.post("/signup", authLimiter, async (req, res) => {
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await User.create({ fullName: fullName.trim(), email: normalizedEmail, passwordHash });
+    const safeLanguage = ["en", "hi", "mr"].includes(preferredLanguage) ? preferredLanguage : "en";
+    const user = await User.create({ fullName: fullName.trim(), email: normalizedEmail, passwordHash, preferredLanguage: safeLanguage });
 
     req.session.regenerate((sessionError) => {
       if (sessionError) {
