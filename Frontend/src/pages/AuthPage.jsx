@@ -5,14 +5,14 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 export default function AuthPage({ mode = "login" }) {
   const isSignup = mode === "signup";
   const { user, loading, login, signup } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate(), location = useLocation();
   const [fullName,setFullName]=useState(""), [email,setEmail]=useState(""), [password,setPassword]=useState(""), [error,setError]=useState(""), [busy,setBusy]=useState(false);
   if (loading) return <p role="status">{t("checkingAccount")}</p>;
   if (user) return <Navigate to="/" replace />;
   const submit = async (event) => {
     event.preventDefault(); setError(""); setBusy(true);
-    try { if (isSignup) await signup({fullName,email,password}); else await login({email,password}); navigate(location.state?.from || "/",{replace:true}); }
+    try { if (isSignup) await signup({fullName,email,password,preferredLanguage:language}); else await login({email,password}); navigate(location.state?.from || "/",{replace:true}); }
     catch (requestError) { setError(requestError.response?.data?.message || t("authError")); }
     finally { setBusy(false); }
   };
