@@ -8,9 +8,7 @@ const navigation = [
   { to: "/", key: "home", end: true },
   { to: "/pay", key: "pay" },
   { to: "/history", key: "history" },
-  { to: "/before-you-tap", key: "beforeTap" },
   { to: "/learn", key: "learn" },
-  { to: "/practice", key: "practice" },
   { to: "/safety", key: "safety" },
 ];
 
