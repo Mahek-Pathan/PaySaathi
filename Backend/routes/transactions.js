@@ -4,7 +4,6 @@ import Transaction from "../models/Transaction.js";
 import requireAuth from "../middleware/requireAuth.js";
 
 const router = Router();
-router.use(requireAuth);
 
 // These fictional recipients are the only destinations accepted by the simulator.
 const demoRecipients = Object.freeze({
@@ -23,6 +22,8 @@ const parseAmount = (value) => {
 router.get("/recipients", (_req, res) => {
   res.json({ success: true, data: Object.values(demoRecipients) });
 });
+
+router.use(requireAuth);
 
 router.post("/preview", (req, res) => {
   const { recipientId, amount } = req.body ?? {};
