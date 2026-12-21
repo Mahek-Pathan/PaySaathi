@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const lessonCategories = [
+export const lessonCategories = [
   "before-you-tap",
   "payment-basics",
   "scam-awareness",
