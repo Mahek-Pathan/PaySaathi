@@ -6,6 +6,10 @@ import api from "../services/api.js";
 
 const navigation = [
   { to: "/", key: "home", end: true },
+  { to: "/pay", key: "pay" },
+  { to: "/scan", key: "scan" },
+  { to: "/contacts", key: "contacts" },
+  { to: "/history", key: "history" },
   { to: "/learn", key: "learn" },
   { to: "/quiz", key: "practice" },
   { to: "/progress", key: "progress" },
