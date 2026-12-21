@@ -10,7 +10,8 @@ import PayPage from "./pages/PayPage.jsx";
 import ContactsPage from "./pages/ContactsPage.jsx";
 import ScanPage from "./pages/ScanPage.jsx";
 import HistoryPage from "./pages/HistoryPage.jsx";
-import SafetyCentrePage from "./pages/SafetyCentrePage.jsx";\nimport ProgressPage from "./pages/ProgressPage.jsx";
+import SafetyCentrePage from "./pages/SafetyCentrePage.jsx";
+import ProgressPage from "./pages/ProgressPage.jsx";
 import { useLanguage } from "./context/LanguageContext.jsx";
 import "./styles.css";
 
@@ -26,7 +27,9 @@ export default function App() {
     <Route path="pay" element={<PayPage />} />
     <Route path="scan" element={<ScanPage />} />
     <Route path="contacts" element={<ContactsPage />} />
-    <Route path="history" element={<HistoryPage />} />\n    <Route path="progress" element={<ProgressPage />} />\n    <Route path="quiz" element={<BeforeYouTapPage practice />} />
+    <Route path="history" element={<HistoryPage />} />
+    <Route path="progress" element={<ProgressPage />} />
+    <Route path="quiz" element={<BeforeYouTapPage practice />} />
     <Route path="before-you-tap" element={<BeforeYouTapPage />} />
     <Route path="learn" element={<LessonsPage />} />
     <Route path="learn/:lessonId" element={<LessonDetailPage />} />
