@@ -6,6 +6,8 @@ import InformationPage from "./pages/InformationPage.jsx";
 import LessonDetailPage from "./pages/LessonDetailPage.jsx";
 import LessonsPage from "./pages/LessonsPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
+import PayPage from "./pages/PayPage.jsx";
+import HistoryPage from "./pages/HistoryPage.jsx";
 import "./styles.css";
 
 const pages = [
@@ -24,6 +26,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="login" element={<AuthPage mode="login" />} />
         <Route path="signup" element={<AuthPage mode="signup" />} />
+        <Route path="pay" element={<PayPage />} />
+        <Route path="history" element={<HistoryPage />} />
         <Route path="before-you-tap" element={<BeforeYouTapPage />} />
         <Route path="learn" element={<LessonsPage />} />
         <Route path="learn/:lessonId" element={<LessonDetailPage />} />
