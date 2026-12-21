@@ -1252,3 +1252,40 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   .dashboard-summary-card { min-height:unset; }
 }
 @media (prefers-reduced-motion:reduce) { .dashboard-action { transition:none; } }
+
+
+/* Contacts and QR scan screens */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.contacts-page,.scan-page { display:grid; gap:1.1rem; }
+.contact-search { display:flex; min-height:58px; align-items:center; gap:.75rem; padding:0 1rem; border:1px solid #cbd8e3; border-radius:.9rem; background:#fff; color:#087f73; font-size:1.5rem; }
+.contact-search input { width:100%; min-height:52px; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:1rem; }
+.contact-search:focus-within { outline:3px solid #e0a13c; outline-offset:2px; }
+.contacts-note { margin:0; color:var(--muted); font-size:.9rem; }
+.contacts-list { display:grid; gap:.75rem; }
+.contact-row { display:flex; min-height:88px; align-items:center; gap:1rem; padding:1rem; border:1px solid var(--line); border-radius:1rem; background:#fff; box-shadow:0 7px 22px rgba(24,48,75,.035); }
+.contact-avatar { display:grid; width:3.2rem; height:3.2rem; flex:0 0 auto; place-items:center; border-radius:50%; background:#e7f5f1; color:#087f73; font-size:1.25rem; font-weight:800; }
+.contact-details { display:grid; min-width:0; gap:.15rem; }
+.contact-details strong { color:#17364a; }
+.contact-details small { overflow-wrap:anywhere; color:var(--muted); }
+.contact-pay { min-height:44px; margin-left:auto; padding:.55rem 1rem; }
+.contacts-empty { padding:1.4rem; border:1px dashed #bdcbd7; border-radius:.9rem; color:var(--muted); text-align:center; }
+.scan-card { width:min(100%,620px); padding:1.3rem; border:1px solid var(--line); border-radius:1.2rem; background:#fff; box-shadow:var(--shadow-card); }
+.scan-viewport { display:grid; min-height:300px; overflow:hidden; place-items:center; border:1px dashed #aebfca; border-radius:1rem; background:#f2f6fa; }
+.scan-placeholder { display:grid; width:190px; height:190px; place-content:center; justify-items:center; border:8px solid #d5e6e3; border-radius:1.4rem; color:#087f73; }
+.scan-placeholder span { font-size:7rem; line-height:1; }
+.scan-placeholder small { font-weight:800; letter-spacing:.2em; }
+.scan-video { display:block; width:100%; max-height:460px; object-fit:cover; }
+.scan-actions { display:flex; justify-content:center; margin-top:1rem; }
+.scan-note { margin:.9rem 0 0; color:var(--muted); font-size:.92rem; }
+.scan-manual { width:min(100%,620px); padding:1rem 1.2rem; border:1px solid var(--line); border-radius:.9rem; background:#fff; }
+.scan-manual summary { min-height:42px; color:#174c83; cursor:pointer; font-weight:700; }
+.scan-manual form { display:grid; gap:.5rem; }
+.scan-manual .auth-field { margin:.5rem 0; }
+.pay-entry-links { display:flex; flex-wrap:wrap; gap:1rem; margin:.8rem 0 1rem; }
+.pay-entry-links a { display:inline-flex; min-height:44px; align-items:center; color:#075f59; font-weight:750; text-underline-offset:3px; }
+@media(max-width:560px) {
+ .contact-row { gap:.7rem; padding:.8rem; }
+ .contact-avatar { width:2.7rem; height:2.7rem; }
+ .contact-pay { padding:.45rem .7rem; }
+ .scan-viewport { min-height:240px; }
+}
