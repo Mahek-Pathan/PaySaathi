@@ -13,7 +13,7 @@ export default function AuthPage({ mode = "login" }) {
   const submit = async (event) => {
     event.preventDefault(); setError(""); setBusy(true);
     try { if (isSignup) await signup({fullName,email,password,preferredLanguage:language}); else await login({email,password}); navigate(location.state?.from || "/",{replace:true}); }
-    catch (requestError) { setError(requestError.response?.data?.message || t("authError")); }
+    catch (requestError) { setError(t("authError")); }
     finally { setBusy(false); }
   };
   return <section className="auth-page" aria-labelledby="auth-title"><div className="auth-card">
