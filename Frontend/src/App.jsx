@@ -7,6 +7,8 @@ import LessonDetailPage from "./pages/LessonDetailPage.jsx";
 import LessonsPage from "./pages/LessonsPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import PayPage from "./pages/PayPage.jsx";
+import ContactsPage from "./pages/ContactsPage.jsx";
+import ScanPage from "./pages/ScanPage.jsx";
 import HistoryPage from "./pages/HistoryPage.jsx";
 import SafetyCentrePage from "./pages/SafetyCentrePage.jsx";
 import { useLanguage } from "./context/LanguageContext.jsx";
@@ -22,6 +24,8 @@ export default function App() {
     <Route path="login" element={<AuthPage mode="login" />} />
     <Route path="signup" element={<AuthPage mode="signup" />} />
     <Route path="pay" element={<PayPage />} />
+    <Route path="scan" element={<ScanPage />} />
+    <Route path="contacts" element={<ContactsPage />} />
     <Route path="history" element={<HistoryPage />} />
     <Route path="before-you-tap" element={<BeforeYouTapPage />} />
     <Route path="learn" element={<LessonsPage />} />
