@@ -23,7 +23,7 @@ const languages = [
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const { language, setLanguage, t } = useLanguage();
-  const [languageError, setLanguageError] = useState("");
+  const [languageError, setLanguageError] = useState("");\n  const [largeText, setLargeText] = useState(() => localStorage.getItem("paysaathi.largeText") === "true");\n  const [highContrast, setHighContrast] = useState(() => localStorage.getItem("paysaathi.highContrast") === "true");\n  useEffect(() => { document.documentElement.classList.toggle("large-text", largeText); localStorage.setItem("paysaathi.largeText", String(largeText)); }, [largeText]);\n  useEffect(() => { document.documentElement.classList.toggle("high-contrast", highContrast); localStorage.setItem("paysaathi.highContrast", String(highContrast)); }, [highContrast]);
   const navigate = useNavigate();
   useEffect(() => { document.title = t("appTitle"); }, [t]);
 
@@ -53,7 +53,7 @@ export default function AppLayout() {
             <span>PaySaathi</span>
           </Link>
           <div className="header-actions">
-            <label className="language-control">
+            <div className="accessibility-controls"><button type="button" aria-pressed={largeText} onClick={() => setLargeText(v => !v)}>{language === "hi" ? "बड़ा पाठ" : language === "mr" ? "मोठा मजकूर" : "A+"}</button><button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(v => !v)}>{language === "hi" ? "कॉन्ट्रास्ट" : language === "mr" ? "कॉन्ट्रास्ट" : "Contrast"}</button></div>\n            <label className="language-control">
               <span>{t("language")}</span>
               <select value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label={t("language")}>
                 {languages.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
