@@ -1004,3 +1004,22 @@ h3 {
 
 .account-link { display:inline-flex; min-height:44px; align-items:center; padding:.45rem .9rem; border:1px solid #b8cbc1; border-radius:.65rem; background:#fff; color:var(--green-dark); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
 .auth-field select { width:100%; min-height:52px; padding:.7rem .85rem; border:1px solid #aebfb7; border-radius:.65rem; background:#fff; color:var(--ink); font:inherit; }
+
+.language-save-error {
+  width: min(1120px, calc(100% - 3rem));
+  margin: 0.5rem auto 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #e6c19a;
+  border-radius: 0.65rem;
+  background: #fff7e9;
+  color: #613b13;
+  font-weight: 600;
+}
+.auth-field input,
+.auth-field select,
+.auth-field textarea {
+  font: inherit;
+}
+@media (max-width: 760px) {
+  .language-save-error { width: min(100% - 2rem, 600px); }
+}
