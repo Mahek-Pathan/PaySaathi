@@ -323,7 +323,7 @@ Screenshots of the application can be added here to demonstrate:
 
 GitHub: https://github.com/Mahek-Pathan/PaySaathi
 
-**Branch:** `release/paysaathi`
+**Branch:** `main`
 
 ---
 
