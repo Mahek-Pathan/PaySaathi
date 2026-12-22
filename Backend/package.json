@@ -6,12 +6,17 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "check": "node --check server.js && node --check app.js && node --check config/db.js && node --check routes/health.js && node --check models/Lesson.js && node --check models/Scenario.js && node --check models/UserProgress.js && node --test"
+    "check": "node --check server.js && node --check app.js && node --check config/db.js && node --check routes/auth.js && node --check routes/profile.js && node --check routes/transactions.js && node --check middleware/requireAuth.js && node --check models/User.js && node --check models/Transaction.js && node --test"
   },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "mongodb": "7.9.1",
     "mongoose": "9.13.6"
   },
   "devDependencies": {
