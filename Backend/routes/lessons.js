@@ -45,6 +45,8 @@ const createLessonsRouter = ({ LessonModel = Lesson } = {}) => {
 
   router.get("/:lessonId", async (req, res) => {
     const { lessonId } = req.params;
+    const { language } = req.query;
+
     if (!/^[a-f\d]{24}$/i.test(lessonId)) {
       return res.status(400).json({
         success: false,
@@ -52,16 +54,39 @@ const createLessonsRouter = ({ LessonModel = Lesson } = {}) => {
       });
     }
 
+    if (
+      language !== undefined &&
+      (typeof language !== "string" || !supportedLanguages.includes(language))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Unsupported lesson language.",
+      });
+    }
+
     try {
-      const lesson = await LessonModel.findById(lessonId)
+      const originalLesson = await LessonModel.findById(lessonId)
         .select(publicLessonFields)
         .lean();
 
-      if (!lesson) {
+      if (!originalLesson) {
         return res.status(404).json({
           success: false,
           message: "Lesson not found.",
         });
+      }
+
+      let lesson = originalLesson;
+      if (language && language !== originalLesson.language) {
+        const translatedLesson = await LessonModel.findOne({
+          language,
+          category: originalLesson.category,
+          order: originalLesson.order,
+        })
+          .select(publicLessonFields)
+          .lean();
+
+        if (translatedLesson) lesson = translatedLesson;
       }
 
       return res.status(200).json({ success: true, data: lesson });
