@@ -8,6 +8,7 @@ import healthRouter from "./routes/health.js";
 
 const createApp = ({ LessonModel, sessionMiddleware } = {}) => {
   const app = express();
+  app.set("trust proxy", 1);
   const frontendOrigin = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
 
   app.use(cors({ origin: frontendOrigin, credentials: true }));
