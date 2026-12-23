@@ -13,6 +13,15 @@ const sampleLesson = {
   order: 1,
 };
 
+const hindiLesson = {
+  _id: "507f1f77bcf86cd799439012",
+  title: "भुगतान से पहले जाँचें",
+  language: "hi",
+  category: "before-you-tap",
+  content: "भुगतान से पहले प्राप्तकर्ता और राशि जाँचें।",
+  order: 1,
+};
+
 let server;
 let baseUrl;
 let capturedFilter;
@@ -42,6 +51,21 @@ const LessonModel = {
       async lean() {
         if (failQueries) throw new Error("database detail must stay private");
         return id === lessonId ? sampleLesson : null;
+      },
+    };
+  },
+  findOne(filter) {
+    return {
+      select() {
+        return this;
+      },
+      async lean() {
+        if (failQueries) throw new Error("database detail must stay private");
+        return filter.language === "hi" &&
+          filter.category === sampleLesson.category &&
+          filter.order === sampleLesson.order
+          ? hindiLesson
+          : null;
       },
     };
   },
@@ -96,6 +120,16 @@ test("GET /api/lessons/:lessonId validates and returns a lesson", async () => {
 
   const invalidResponse = await fetch(`${baseUrl}/api/lessons/not-an-id`);
   assert.equal(invalidResponse.status, 400);
+});
+
+test("GET /api/lessons/:lessonId returns the matching translation when a language is requested", async () => {
+  const response = await fetch(`${baseUrl}/api/lessons/${lessonId}?language=hi`);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    success: true,
+    data: hindiLesson,
+  });
 });
 
 test("GET /api/lessons/:lessonId returns 404 for an unknown lesson", async () => {
